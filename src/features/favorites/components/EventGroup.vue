@@ -47,7 +47,10 @@ defineProps<EventGroupProps>();
         :to="{
           name: FavRoutes.EVENT,
           params: { id: event.id },
-          query: $route.query,
+          query: {
+            ...$route.query,
+            tab: undefined,
+          },
         }"
       />
     </QList>
