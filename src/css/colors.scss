@@ -2,4 +2,13 @@
   --q-light: #f3f6fa;
   --q-dark: #061522;
   --q-dark-page: #000d1b;
+  --q-primary: #94702d;
+}
+
+.body--dark {
+  --q-primary: #c9a55c;
+}
+
+.bg-dark-page {
+  background-color: var(--q-dark-page);
 }

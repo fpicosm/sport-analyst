@@ -48,6 +48,7 @@ onMounted(centerScroll);
       :key="index"
       clickable
       class="border rounded-lg min-w-14 text-center q-px-none"
+      :class="$q.dark.isActive ? 'bg-dark' : 'bg-white'"
       :active="isSelected(day)"
       @click="selectedDay = day"
     >

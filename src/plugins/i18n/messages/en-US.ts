@@ -1,7 +1,15 @@
-// This is just an example,
-// so you can safely delete all default props below
-
 export default {
-  failed: "Action failed",
-  success: "Action was successful",
+  event: {
+    status: {
+      "1st_half": "1H",
+      "2nd_half": "2H",
+      aet: "AET",
+      ap: "PEN",
+      ended: "FT",
+      halftime: "HT",
+      not_started: "NS",
+    },
+
+    title: "{home} vs. {away}",
+  },
 };

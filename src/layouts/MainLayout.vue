@@ -10,7 +10,7 @@ import { SportRoutes } from "@/features/sports/router/constants";
     <QDrawer
       show-if-above
       :breakpoint="0"
-      :width="Math.min($q.screen.width, 400)"
+      :width="Math.min($q.screen.width, 360)"
       class="q-layout__section--marginal"
     >
       <QScrollArea
@@ -23,7 +23,7 @@ import { SportRoutes } from "@/features/sports/router/constants";
     </QDrawer>
 
     <QFooter>
-      <QTabs>
+      <QTabs dense no-caps switch-indicator>
         <QRouteTab label="Favorites" :to="{ name: FavRoutes.INDEX }" />
         <QRouteTab label="Sports" :to="{ name: SportRoutes.INDEX }" />
       </QTabs>

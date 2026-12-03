@@ -12,3 +12,11 @@
   background-color: var(--toolbar-bg-color);
   color: var(--toolbar-text-color);
 }
+
+.q-field--auto-height .q-field__native {
+  line-height: 1.2;
+}
+
+.q-toolbar__title {
+  letter-spacing: inherit;
+}

@@ -8,8 +8,9 @@ export interface TournamentPageParams {
 </script>
 
 <script lang="ts" setup>
-import { Season } from "@/models";
+import { Season } from "@/plugins/api/v1/dtos/globals";
 import { slug } from "@/utils/string";
+import { useQuasar } from "quasar";
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { useSeasons } from "../composables/useSeasons";
@@ -29,11 +30,28 @@ function updateRoute(season: Season) {
     },
   });
 }
+
+const $q = useQuasar();
+const bgColor = computed(() =>
+  $q.dark.isActive ? "bg-dark-page" : "bg-white",
+);
 </script>
 
 <template>
   <QHeader>
-    <QSelect v-model="selectedSeason" :options="seasons" option-label="name" />
+    <div class="q-pa-sm text-xl font-semibold">
+      <QSelect
+        v-model="selectedSeason"
+        :options="seasons"
+        option-label="name"
+        item-aligned
+        class="rounded-lg q-py-xs"
+        borderless
+        :class="bgColor"
+        dense
+        hide-dropdown-icon
+      />
+    </div>
   </QHeader>
 
   <QPage padding>

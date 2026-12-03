@@ -43,6 +43,13 @@ const currentRoute = useRoute();
 type ViewMode = "all" | "favorites";
 
 const viewMode = ref<ViewMode>((currentRoute.query.view as ViewMode) || "all");
+//   set: mode =>
+//     router.replace({
+//       name: SportRoutes.SPORT,
+//       params: { sport: store.sport.slug },
+//       query: { view: mode },
+//     }),
+// });
 
 const viewModes = computed<{ label: string; name: ViewMode }[]>(() => [
   {
@@ -70,7 +77,8 @@ watchEffect(async () => {
     results
       .filter(r => r.status === "fulfilled")
       .map(r => r.value)
-      .map(t => t.category),
+      .map(t => t.category)
+      .filter(c => c.sport.id === selectedSport.value.id),
   );
 
   visibleCategories.value = Array.from(
@@ -94,7 +102,15 @@ watchEffect(async () => {
     />
   </div>
 
-  <QTabs :class="bgColor" dense no-caps>
+  <QTabs
+    v-model="viewMode"
+    :class="bgColor"
+    dense
+    no-caps
+    active-bg-color="primary"
+    indicator-color="transparent"
+    :active-color="$q.dark.isActive ? 'dark' : 'white'"
+  >
     <QTab v-for="{ label, name } in viewModes" :key="name" :name :label />
   </QTabs>
 

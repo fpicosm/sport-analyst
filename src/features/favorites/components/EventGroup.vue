@@ -2,6 +2,7 @@
 import EventListItem from "@/features/events/components/EventListItem.vue";
 import { SportEvent } from "@/plugins/api/v1/dtos/events";
 import { UniqueTournament } from "@/plugins/api/v1/dtos/globals";
+import { FavRoutes } from "../router/constants";
 
 export interface EventGroupProps {
   tournament: UniqueTournament;
@@ -30,12 +31,25 @@ defineProps<EventGroupProps>();
       </QItemSection>
 
       <QItemSection side>
-        <QBadge :label="events.length" />
+        <QBadge
+          :label="events.length"
+          class="font-semibold! w-6 flex-center"
+          :text-color="$q.dark.isActive ? 'dark' : 'white'"
+        />
       </QItemSection>
     </template>
 
     <QList>
-      <EventListItem v-for="event in events" :key="event.id" :event />
+      <EventListItem
+        v-for="event in events"
+        :key="event.id"
+        :event
+        :to="{
+          name: FavRoutes.EVENT,
+          params: { id: event.id },
+          query: $route.query,
+        }"
+      />
     </QList>
   </QExpansionItem>
 </template>

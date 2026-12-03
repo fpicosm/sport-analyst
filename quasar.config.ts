@@ -93,10 +93,10 @@ export default defineConfig(ctx => {
       // vueDevtools: true,
       // https: true,
       open: true, // opens browser window automatically
-      port: 9002,
+      port: 9005,
       proxy: {
         "/api-v1": {
-          target: "http://localhost:9000",
+          target: "http://localhost:9001",
           secure: false,
           rewrite: path => path.replace(/\/api-v1/, ""),
         },
@@ -108,7 +108,7 @@ export default defineConfig(ctx => {
       autoImportComponentCase: "pascal",
 
       config: {
-        dark: false,
+        dark: "auto",
       },
 
       iconSet: "svg-mdi-v7", // Quasar icon set

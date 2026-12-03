@@ -21,6 +21,9 @@ export const routes: RouteRecordRaw[] = [
           aside: () => import("../components/FavsAside.vue"),
           default: () => import("@/features/events/pages/EventPage.vue"),
         },
+        props: {
+          default: ({ params }) => ({ id: Number(params.id) }),
+        },
       },
     ],
   },

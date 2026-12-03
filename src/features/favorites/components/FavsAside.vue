@@ -2,10 +2,11 @@
 import { SportEvent } from "@/plugins/api/v1/dtos/events";
 import { UniqueTournament } from "@/plugins/api/v1/dtos/globals";
 import { getScheduledEvents } from "@/plugins/api/v1/endpoints/unique-tournament";
-import { date as dateUtils } from "quasar";
+import { date as dateUtils, useQuasar } from "quasar";
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useFavorites } from "../composables/useFavorites";
+import { FavRoutes } from "../router/constants";
 import DaySelector from "./DaySelector.vue";
 import EventGroup, { EventGroupProps } from "./EventGroup.vue";
 
@@ -24,6 +25,7 @@ const router = useRouter();
 
 function updateRoute(day: Date) {
   return router.replace({
+    name: FavRoutes.INDEX,
     query: {
       day: dateUtils.formatDate(day, "YYYY-MM-DD"),
     },
@@ -64,16 +66,23 @@ const eventGroups = computed<EventGroupProps[]>(() => {
     ),
   }));
 });
+
+const $q = useQuasar();
+const bgColor = computed(() =>
+  $q.dark.isActive ? "bg-dark-page" : "bg-white",
+);
 </script>
 
 <template>
   <DaySelector v-model="selectedDay" />
 
-  <QList>
+  <QList class="flex flex-col gap-2 q-pa-sm">
     <EventGroup
       v-for="(props, index) in eventGroups"
       :key="index"
       v-bind="props"
+      :class="bgColor"
+      class="rounded-lg overflow-hidden"
     />
   </QList>
 </template>
