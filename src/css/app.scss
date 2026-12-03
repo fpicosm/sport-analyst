@@ -1,0 +1,21 @@
+html,
+body {
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.q-item__label {
+  + .q-item__label {
+    margin-top: 0;
+  }
+}
+
+.q-field {
+  font-size: inherit;
+
+  &__native {
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+  }
+}
