@@ -99,12 +99,28 @@ export interface Team {
   national: boolean;
   userCount: number;
   disabled: boolean;
-  country: Country;
-  subTeams: any[];
+  country?: Country;
+  subTeams?: any[];
   teamColors: {
     primary: string;
     secondary: string;
     text: string;
   };
+  fieldTranslations: FieldTranslations;
+}
+
+export interface StatisticsType {
+  sportSlug: string;
+  statisticsType: string;
+}
+
+export interface Player {
+  id: number;
+  name: string;
+  shortName: string;
+  slug: string;
+  gender: string;
+  position: string;
+  userCount: number;
   fieldTranslations: FieldTranslations;
 }
