@@ -1,5 +1,5 @@
-import api from "../alova";
-import { Player } from "../dtos/globals";
+import api from "../../alova";
+import { Player } from "../../dtos/globals";
 import { GetSquadsRequest, GetSquadsResponse } from "./dtos";
 import { Squad } from "./models";
 

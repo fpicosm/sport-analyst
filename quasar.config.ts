@@ -96,7 +96,7 @@ export default defineConfig(ctx => {
       port: 9005,
       proxy: {
         "/api-v1": {
-          target: "http://localhost:9001",
+          target: "http://localhost:9000",
           secure: false,
           rewrite: path => path.replace(/\/api-v1/, ""),
         },

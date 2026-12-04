@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { SportEvent } from "@/plugins/api/v1/dtos/events";
 import { Team } from "@/plugins/api/v1/dtos/globals";
-import { getSquads } from "@/plugins/api/v1/season";
-import { Squad } from "@/plugins/api/v1/season/models";
+import { getSquads } from "@/plugins/api/v1/endpoints/season";
+import { Squad } from "@/plugins/api/v1/endpoints/season/models";
 import { useWatcher } from "alova/client";
 import { QTableColumn } from "quasar";
 import { computed } from "vue";
