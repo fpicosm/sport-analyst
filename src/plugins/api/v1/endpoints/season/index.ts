@@ -1,6 +1,11 @@
 import api from "../../alova";
 import { Player } from "../../dtos/globals";
-import { GetSquadsRequest, GetSquadsResponse } from "./dtos";
+import {
+  GetSquadsRequest,
+  GetSquadsResponse,
+  GetStandingsRequest,
+  GetStandingsResponse,
+} from "./dtos";
 import { Squad } from "./models";
 
 export function getSquads({
@@ -49,6 +54,21 @@ export function getSquads({
           player,
           statistics: getStatistics(player),
         }));
+      },
+    },
+  );
+}
+
+export function getStandings({
+  tournament,
+  season,
+  type,
+}: GetStandingsRequest) {
+  return api.Get(
+    `unique-tournament/${tournament.id}/season/${season.id}/standings/${type}`,
+    {
+      transform(response: GetStandingsResponse) {
+        return response.standings;
       },
     },
   );

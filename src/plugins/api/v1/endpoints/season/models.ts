@@ -1,4 +1,4 @@
-import { Player, StatisticsType, Team } from "../dtos/globals";
+import { Player, StatisticsType, Team } from "../../dtos/globals";
 
 export interface PlayerStatistics<K extends string = string> {
   player: Player;
@@ -22,3 +22,12 @@ export interface Squad {
     appearances: number;
   };
 }
+
+export const StandingsTypes = {
+  TOTAL: "total",
+  HOME: "home",
+  AWAY: "away",
+} as const;
+
+export type StandingsType =
+  (typeof StandingsTypes)[keyof typeof StandingsTypes];

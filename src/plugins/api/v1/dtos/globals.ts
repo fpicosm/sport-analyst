@@ -124,3 +124,43 @@ export interface Player {
   userCount: number;
   fieldTranslations: FieldTranslations;
 }
+
+export interface StandingsGroup {
+  id: number;
+  type: string;
+  tournament: Tournament;
+  bucket: string;
+  name: string;
+  descriptions: any[];
+  tieBreakingRule: TieBreakingRule;
+  rows: StandingsRow[];
+  updatedAtTimestamp: number;
+}
+
+export interface TieBreakingRule {
+  id: number;
+  text: string;
+}
+
+export interface StandingsRow {
+  id: number;
+  team: Team;
+  descriptions: any[];
+  promotion?: StandingsPromotion;
+  position: number;
+  matches: number;
+  wins: number;
+  losses: number;
+  draws: number;
+  scoresFor: number;
+  scoresAgainst: number;
+  scoreDiffFormatted: string;
+  percentage: number;
+  gamesBehind: number;
+  streak: number;
+}
+
+export interface StandingsPromotion {
+  id: number;
+  text: string;
+}
